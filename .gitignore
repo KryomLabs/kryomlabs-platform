@@ -1,0 +1,54 @@
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# TypeScript / build outputs
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+
+# Environment files and local secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+credentials*.json
+*credentials*
+*secret*
+.secrets/
+
+# Logs and temp files
+logs/
+*.log
+.tmp/
+.temp/
+*.tmp
+*.swp
+
+# Coverage and test output
+coverage/
+.nyc_output/
+
+# OS and editor leftovers
+.DS_Store
+.idea/
+*.suo
+*.user
+.vscode/*
+!.vscode/extensions.json

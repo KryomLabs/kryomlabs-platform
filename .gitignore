@@ -14,6 +14,7 @@ pnpm-debug.log*
 
 # TypeScript / build outputs
 dist/
+dist-ssr/
 build/
 out/
 .next/
@@ -23,6 +24,7 @@ out/
 .env
 .env.*
 !.env.example
+*.local
 *.pem
 *.key
 *.pfx

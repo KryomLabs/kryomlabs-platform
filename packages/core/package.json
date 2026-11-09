@@ -1,0 +1,13 @@
+{
+  "name": "@kryomlabs/core",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Reserved for future shared KryomLabs domain logic.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

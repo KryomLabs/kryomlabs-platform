@@ -7,13 +7,28 @@ Default branch: `main`
 
 ## Overview
 
-Monorepo foundation for the KryomLabs Research Platform: a React + TypeScript
-frontend, reserved shared packages, and architecture/design documentation.
-Backend and research services arrive in later milestones.
+Monorepo for the KryomLabs Research Platform: a React + TypeScript + Vite
+frontend, shared workspace packages, and architecture/design documentation.
+
+## Implemented
+
+- Command Center UI: application shell, sidebar navigation, top header,
+  13 routes, module placeholders, and not-found handling.
+- Design system foundation (`@kryomlabs/ui`): theme-aware tokens, dark
+  and light themes, 18 accessible primitives, and layout shells.
+- Official KryomLabs brand mark in the sidebar and favicon.
+
+## Planned (not operational)
+
+- Research workspaces, programs, knowledge base, and computational lab
+  implementations behind the current placeholders.
+- Backend services, databases, and authentication.
+- AI integrations and USIS engines.
+- Computational infrastructure and experiment execution.
 
 ## Architecture
 
-- `apps/web` — primary React frontend (Vite, Tailwind CSS, React Router).
+- `apps/web` — React frontend (Vite, Tailwind CSS, React Router).
 - `packages/ui` — shared design system (tokens, theme, primitives, layout).
 - `packages/core` — reserved for shared domain logic.
 - `docs/architecture` — architecture documentation.

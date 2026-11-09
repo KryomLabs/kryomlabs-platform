@@ -1,0 +1,126 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-app: var(--kryom-app);
+  --color-surface: var(--kryom-surface);
+  --color-raised: var(--kryom-raised);
+  --color-primary: var(--kryom-text);
+  --color-secondary: var(--kryom-text-secondary);
+  --color-muted: var(--kryom-text-muted);
+  --color-line: var(--kryom-line);
+  --color-line-strong: var(--kryom-line-strong);
+  --color-focus: var(--kryom-focus);
+  --color-accent: var(--kryom-orange);
+  --color-accent-ink: var(--kryom-accent-ink);
+  --color-accent-text: var(--kryom-accent-text);
+  --color-teal: var(--kryom-teal);
+  --color-teal-text: var(--kryom-teal-text);
+  --color-success: var(--kryom-success);
+  --color-success-text: var(--kryom-success-text);
+  --color-warning: var(--kryom-warning);
+  --color-warning-text: var(--kryom-warning-text);
+  --color-danger: var(--kryom-danger);
+  --color-danger-text: var(--kryom-danger-text);
+  --color-danger-strong: var(--kryom-danger-strong);
+  --color-accent-subtle: var(--kryom-accent-subtle);
+  --color-teal-subtle: var(--kryom-teal-subtle);
+  --color-success-subtle: var(--kryom-success-subtle);
+  --color-warning-subtle: var(--kryom-warning-subtle);
+  --color-danger-subtle: var(--kryom-danger-subtle);
+  --color-obsidian: var(--kryom-obsidian);
+  --color-graphite: var(--kryom-graphite);
+  --color-slate: var(--kryom-slate);
+  --color-silver: var(--kryom-silver);
+  --color-orange: var(--kryom-orange);
+}
+
+:root {
+  --kryom-obsidian: #101418;
+  --kryom-graphite: #171d23;
+  --kryom-slate: #222b34;
+  --kryom-silver: #e7ecef;
+  --kryom-orange: #f28c28;
+  --kryom-teal: #2b8490;
+  --kryom-success: #27ae75;
+  --kryom-warning: #e7aa35;
+  --kryom-danger: #d95757;
+
+  --kryom-app: var(--kryom-obsidian);
+  --kryom-surface: var(--kryom-graphite);
+  --kryom-raised: var(--kryom-slate);
+  --kryom-text: var(--kryom-silver);
+  --kryom-text-secondary: #a9b3bc;
+  --kryom-text-muted: #7c8792;
+  --kryom-line: #5f6a77;
+  --kryom-line-strong: #6b7684;
+  --kryom-focus: #f28c28;
+  --kryom-accent-ink: #101418;
+  --kryom-accent-text: #f28c28;
+  --kryom-teal-text: #4fb3bd;
+  --kryom-success-text: #27ae75;
+  --kryom-warning-text: #e7aa35;
+  --kryom-danger-text: #e57f7f;
+  --kryom-danger-strong: #b23a3a;
+
+  --kryom-accent-subtle: color-mix(
+    in srgb,
+    var(--kryom-orange) 14%,
+    transparent
+  );
+  --kryom-teal-subtle: color-mix(in srgb, var(--kryom-teal) 16%, transparent);
+  --kryom-success-subtle: color-mix(
+    in srgb,
+    var(--kryom-success) 14%,
+    transparent
+  );
+  --kryom-warning-subtle: color-mix(
+    in srgb,
+    var(--kryom-warning) 14%,
+    transparent
+  );
+  --kryom-danger-subtle: color-mix(
+    in srgb,
+    var(--kryom-danger) 14%,
+    transparent
+  );
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --kryom-app: #f1f4f7;
+  --kryom-surface: #ffffff;
+  --kryom-raised: #e7ecef;
+  --kryom-text: #101418;
+  --kryom-text-secondary: #3d4753;
+  --kryom-text-muted: #5d6875;
+  --kryom-line: #7e8894;
+  --kryom-line-strong: #6f7a86;
+  --kryom-focus: #a85a0c;
+  --kryom-accent-ink: #101418;
+  --kryom-accent-text: #9a5a10;
+  --kryom-teal-text: #1e6b74;
+  --kryom-success-text: #1b7a53;
+  --kryom-warning-text: #8f620e;
+  --kryom-danger-text: #b23a3a;
+
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--kryom-app);
+  color: var(--kryom-text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--kryom-focus);
+  outline-offset: 2px;
+}

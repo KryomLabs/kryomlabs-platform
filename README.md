@@ -14,12 +14,13 @@ Backend and research services arrive in later milestones.
 ## Architecture
 
 - `apps/web` — primary React frontend (Vite, Tailwind CSS, React Router).
-- `packages/ui` — reserved for reusable UI components.
+- `packages/ui` — shared design system (tokens, theme, primitives, layout).
 - `packages/core` — reserved for shared domain logic.
 - `docs/architecture` — architecture documentation.
 - `docs/design` — design system documentation.
 
-See [docs/architecture/overview.md](docs/architecture/overview.md).
+See [docs/architecture/overview.md](docs/architecture/overview.md) and
+[docs/design/README.md](docs/design/README.md).
 
 ## Prerequisites
 

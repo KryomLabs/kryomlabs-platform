@@ -1,1 +1,5 @@
 @import 'tailwindcss';
+@import '@kryomlabs/ui/styles.css';
+
+/* Scan shared @kryomlabs/ui sources (outside the Vite root) for utilities. */
+@source '../../../packages/ui/src';

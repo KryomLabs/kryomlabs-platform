@@ -1,18 +1,41 @@
-import { FlaskConical } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { Route, Routes } from 'react-router';
+import { Badge, Button, Card, PageHeader, useTheme } from '@kryomlabs/ui';
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const Icon = theme === 'dark' ? Sun : Moon;
+  return (
+    <Button
+      variant="secondary"
+      size="sm"
+      onClick={toggleTheme}
+      aria-label={
+        theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      }
+    >
+      <Icon aria-hidden="true" className="h-4 w-4" />
+      {theme === 'dark' ? 'Light' : 'Dark'}
+    </Button>
+  );
+}
 
 function Home() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-16">
-      <div className="flex items-center gap-3">
-        <FlaskConical className="h-6 w-6" aria-hidden="true" />
-        <p className="text-sm font-medium">KryomLabs</p>
-      </div>
-      <h1 className="mt-6 text-3xl font-semibold">Research Platform</h1>
-      <p className="mt-3">
-        Foundation scaffold for v0.1.0. Product screens arrive in the design
-        milestone.
-      </p>
+      <PageHeader
+        title="Research Platform"
+        description="Design system foundation for v0.1.0. Product screens arrive in later milestones."
+        actions={<ThemeToggle />}
+      >
+        <Badge variant="teal">KryomLabs</Badge>
+      </PageHeader>
+      <Card>
+        <p className="text-sm text-secondary">
+          Kryom tokens, dark and light themes, and shared primitives are ready.
+          Toggle the theme to preview both.
+        </p>
+      </Card>
     </main>
   );
 }

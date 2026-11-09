@@ -1,16 +1,16 @@
 # Architecture overview
 
 KryomLabs Platform v0.1.0 foundation: an npm workspaces monorepo with one
-React frontend, two reserved shared packages, and documentation. Backend and
-research services arrive in later milestones.
+React frontend, a shared design system package, one reserved package, and
+documentation. Backend and research services arrive in later milestones.
 
 ## Layout
 
 - `apps/web` — primary React frontend (Vite, Tailwind CSS, React Router).
-- `packages/ui` — reserved for reusable UI components.
+- `packages/ui` — shared design system (tokens, theme, primitives, layout).
 - `packages/core` — reserved for shared domain logic.
 - `docs/architecture` — this documentation.
-- `docs/design` — design system documentation (staging only for now).
+- `docs/design` — design system documentation.
 
 ## Toolchain
 
@@ -28,11 +28,12 @@ research services arrive in later milestones.
   TypeScript majors.
 - Linting is ESLint (template default oxlint was replaced) to match the
   approved technical direction.
-- Shared packages ship no build step yet; they typecheck and stay importable
-  as reserved placeholders.
-- No environment variables are required yet, so there is no `.env.example`.
+- `@kryomlabs/ui` ships source-first with no build step: components resolve
+  through package `exports` to TypeScript sources, and `styles.css` carries
+  the token layer. `@kryomlabs/core` remains a reserved placeholder.
 - `jsdom` is declared in both the root and `apps/web` manifests so npm keeps
   one copy at the top level, where the hoisted Vitest runner resolves the
   test environment from. Without the root declaration, npm nests it under
   `apps/web` because its `lru-cache` major conflicts with the ESLint
   toolchain's transitive `@babel` dependency.
+- No environment variables are required yet, so there is no `.env.example`.

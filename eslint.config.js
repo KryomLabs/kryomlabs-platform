@@ -17,20 +17,21 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['apps/web/**/*.{ts,tsx}'],
-    extends: [
-      reactHooks.configs.flat['recommended-latest'],
-      reactRefresh.configs.vite,
-    ],
+    files: ['apps/web/**/*.{ts,tsx}', 'packages/ui/src/**/*.{ts,tsx}'],
+    extends: [reactHooks.configs.flat['recommended-latest']],
     languageOptions: {
       globals: globals.browser,
     },
   },
   {
+    files: ['apps/web/**/*.{ts,tsx}'],
+    extends: [reactRefresh.configs.vite],
+  },
+  {
     files: [
       'eslint.config.js',
       'apps/web/vite.config.ts',
-      'packages/*/src/**/*.ts',
+      'packages/ui/vitest.config.ts',
     ],
     languageOptions: {
       globals: globals.node,

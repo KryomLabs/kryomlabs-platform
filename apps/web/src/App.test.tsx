@@ -169,9 +169,9 @@ describe('Command Center', () => {
 
 describe('Module placeholders', () => {
   it('states in-development status honestly', () => {
-    setup('/research');
+    setup('/programs');
     expect(
-      screen.getByRole('heading', { name: 'Research Workspace' }),
+      screen.getByRole('heading', { name: 'Research Programs' }),
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole('main')).getByText('In development'),
@@ -179,6 +179,17 @@ describe('Module placeholders', () => {
     expect(
       screen.getByText(/nothing here is operational yet/i),
     ).toBeInTheDocument();
+  });
+
+  it('renders the Research Workspace overview instead of a placeholder', () => {
+    setup('/research');
+    expect(
+      screen.getByRole('heading', { name: 'Research Workspace' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Research status summary' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('No research projects')).toBeInTheDocument();
   });
 
   it('states planned status honestly without overstating USIS', () => {

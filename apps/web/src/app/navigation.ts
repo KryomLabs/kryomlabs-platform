@@ -15,6 +15,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { BadgeVariant, BreadcrumbItem } from '@kryomlabs/ui';
+import { findResearchSection } from './research.ts';
 
 export type ModuleStatus = 'available' | 'in-development' | 'planned';
 
@@ -267,12 +268,25 @@ export function findRoute(pathname: string): LocatedRoute | null {
       if (item.path === pathname) {
         return { section, item };
       }
+      // Research sub-routes (e.g. `/research/questions`) belong to the
+      // Research Workspace module for sidebar highlighting and titles.
+      if (item.path === '/research' && pathname.startsWith('/research/')) {
+        return { section, item };
+      }
     }
   }
   return null;
 }
 
 export function breadcrumbsFor(pathname: string): BreadcrumbItem[] {
+  const researchSection = findResearchSection(pathname);
+  if (researchSection) {
+    return [
+      { label: 'Command Center', href: '/' },
+      { label: 'Research Workspace', href: '/research' },
+      { label: researchSection.label },
+    ];
+  }
   const located = findRoute(pathname);
   if (!located) {
     return [{ label: 'Command Center', href: '/' }, { label: 'Not found' }];

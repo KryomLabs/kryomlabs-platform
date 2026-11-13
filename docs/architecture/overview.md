@@ -12,6 +12,18 @@ documentation. Backend and research services arrive in later milestones.
 - `docs/architecture` — this documentation.
 - `docs/design` — design system documentation.
 
+## Product surfaces
+
+- `/` — Command Center: platform home, module navigation, and status.
+- `/research/*` — Research Workspace: overview plus questions, sources,
+  evidence, notes, hypotheses, investigations, and briefs. These pages are
+  frontend UI with local component state only; no backend, retrieval, or AI
+  services back them. The global `/briefs` module route is separate from
+  `/research/briefs` and remains a placeholder.
+- Route configuration is centralized: module navigation in
+  `apps/web/src/app/navigation.ts`, research sections and domain types in
+  `apps/web/src/app/research.ts`, route tree in `apps/web/src/App.tsx`.
+
 ## Toolchain
 
 - Node.js 24 with npm workspaces (see `.nvmrc` and root `engines`).

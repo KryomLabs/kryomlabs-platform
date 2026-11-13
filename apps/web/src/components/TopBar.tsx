@@ -12,6 +12,7 @@ import {
   useTheme,
 } from '@kryomlabs/ui';
 import { breadcrumbsFor, findRoute } from '../app/navigation.ts';
+import { findResearchSection } from '../app/research.ts';
 
 export function TopBar({
   sidebarOpen,
@@ -24,6 +25,9 @@ export function TopBar({
   const { theme, toggleTheme } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const current = findRoute(pathname);
+  const researchSection = findResearchSection(pathname);
+  const mobileTitle =
+    researchSection?.label ?? current?.item.label ?? 'Not found';
 
   return (
     <>
@@ -43,7 +47,7 @@ export function TopBar({
             className="hidden md:block"
           />
           <p className="truncate text-sm font-medium text-primary md:hidden">
-            {current?.item.label ?? 'Not found'}
+            {mobileTitle}
           </p>
         </div>
         <button
